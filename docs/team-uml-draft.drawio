@@ -1,0 +1,1381 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" pages="14">
+  <diagram id="team-0" name="00 - Team architecture">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="00 - Team architecture" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Design checkpoint candidate | Team review and instructor feedback required" style="text;html=1;fontSize=15;align=left;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;app.Main&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ main(args: String[]): void&lt;br&gt;Composition root: creates dependencies&lt;br&gt;Loads rooms; registers listeners and factories&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="620" y="125" width="560" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;Naeem | booking / state / command&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;BookingService, BookingBuilder, BookingRepository&lt;br&gt;Guest, Email, DateRange, Booking, BookingState&lt;br&gt;CommandHistory and four receptionist commands&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#eaf1fc;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="390" width="500" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pricing" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;Noor | room / pricing / report&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;Room, RoomFactory, RoomLoader, RoomRepository&lt;br&gt;PricingService, PricingStrategy, PriceCalculator&lt;br&gt;Money, PricingContext, ReportService&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#ebf5ef;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="650" y="390" width="500" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;Kinda | payment / notification / housekeeping&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;PaymentService, PaymentGateway, RefundPolicy&lt;br&gt;BookingEventPublisher, AuditLog&lt;br&gt;HousekeepingService, refund and receipt repositories&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="390" width="500" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;ui | three console roles&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;ReceptionistMenu — Naeem&lt;br&gt;ManagerMenu — Noor&lt;br&gt;HousekeepingMenu — Kinda&lt;br&gt;AcceptanceScenarios — shared&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="70" y="790" width="500" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="repos" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;repository | in-memory storage&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;RoomRepository, BookingRepository&lt;br&gt;PaymentReceiptRepository, RefundRepository&lt;br&gt;Concrete implementations wired in Main&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="650" y="790" width="500" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="sdk" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;External payment SDKs (unchanged)&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;PayFastClient — cents, error codes&lt;br&gt;GlobalPayGateway — BigDecimal, exceptions&lt;br&gt;Only adapter classes call these SDKs&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="790" width="500" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="wires" edge="1" parent="1" source="main" target="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="wires" edge="1" parent="1" source="main" target="pricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="wires" edge="1" parent="1" source="main" target="payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="quote / room" edge="1" parent="1" source="booking" target="pricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="pay / refund / events" edge="1" parent="1" source="booking" target="payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="actions" edge="1" parent="1" source="ui" target="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="reports / policy" edge="1" parent="1" source="ui" target="pricing" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="provider / tasks" edge="1" parent="1" source="ui" target="payment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="persistence" edge="1" parent="1" source="booking" target="repos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="reports" edge="1" parent="1" source="pricing" target="repos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="receipts / refunds" edge="1" parent="1" source="payment" target="repos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="adapts" edge="1" parent="1" source="payment" target="sdk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Overview is a dependency map, not a substitute for the detailed class pages. Keep all source drafts in Git. Proposed contracts on the next pages must be reviewed together before implementation." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1100" width="1740" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="team-1" name="01 - Shared payment and refund contracts">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01 - Shared payment and refund contracts" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Proposed additions to Kinda’s draft; reference APIs for Naeem and Noor" style="text;html=1;fontSize=15;align=left;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;payment.PaymentService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- activeGateway: PaymentGateway&lt;br&gt;- refundPolicy: RefundPolicy&lt;br&gt;- receipts: PaymentReceiptRepository&lt;br&gt;- refunds: RefundRepository&lt;br&gt;- clock: Clock&lt;br&gt;+ pay(booking: Booking): boolean&lt;br&gt;+ refund(booking: Booking): Money&lt;br&gt;+ setGateway(gateway: PaymentGateway): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="135" width="510" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="receipt" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;payment.PaymentReceipt&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- bookingId: int&lt;br&gt;- gateway: PaymentGateway&lt;br&gt;- providerReference: String (optional)&lt;br&gt;- paidAmount: Money&lt;br&gt;+ gateway(): PaymentGateway&lt;br&gt;+ paidAmount(): Money&lt;br&gt;+ providerReference(): Optional&amp;lt;String&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="135" width="510" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="refund" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;payment.RefundRecord&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- bookingId: int&lt;br&gt;- amount: Money&lt;br&gt;- date: LocalDate&lt;br&gt;+ bookingId(): int&lt;br&gt;+ amount(): Money&lt;br&gt;+ date(): LocalDate&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="135" width="510" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pr" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» PaymentReceiptRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ save(receipt: PaymentReceipt): void&lt;br&gt;+ findByBookingId(id: int): Optional&amp;lt;PaymentReceipt&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="550" width="510" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="rr" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» RefundRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ save(record: RefundRecord): void&lt;br&gt;+ findByMonth(month: YearMonth): List&amp;lt;RefundRecord&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="550" width="510" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="pri" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;InMemoryPaymentReceiptRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- data: Map&amp;lt;Integer, PaymentReceipt&amp;gt;&lt;br&gt;+ save(receipt: PaymentReceipt): void&lt;br&gt;+ findByBookingId(id: int): Optional&amp;lt;PaymentReceipt&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="850" width="510" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="rri" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;InMemoryRefundRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- data: List&amp;lt;RefundRecord&amp;gt;&lt;br&gt;+ save(record: RefundRecord): void&lt;br&gt;+ findByMonth(month: YearMonth): List&amp;lt;RefundRecord&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="850" width="510" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="gw" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» PaymentGateway&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ charge(bookingId: int, amount: Money): PaymentReceipt&lt;br&gt;+ refund(receipt: PaymentReceipt, amount: Money): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="550" width="510" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="uses" edge="1" parent="1" source="pay" target="receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="stores successful payment" edge="1" parent="1" source="pay" target="pr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="stores successful refund" edge="1" parent="1" source="pay" target="rr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="returns" edge="1" parent="1" source="pr" target="receipt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="returns" edge="1" parent="1" source="rr" target="refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" source="pri" target="pr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" source="rri" target="rr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="active provider" edge="1" parent="1" source="pay" target="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="original provider" edge="1" parent="1" source="receipt" target="gw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A failed charge returns false (or a domain error at the boundary); no receipt is stored. Refund via the original gateway; skip zero, store only successful positive refunds. Translate SDK failures. Do not transition to CANCELLED on refund failure." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1100" width="1740" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="team-2" name="02 - Shared lifecycle and audit contracts">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02 - Shared lifecycle and audit contracts" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Proposed additions to the booking, notification and housekeeping drafts" style="text;html=1;fontSize=15;align=left;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="30" y="62" width="1730" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="bs" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;booking.BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ cancel(id: int): Money&lt;br&gt;+ snapshot(id: int): BookingSnapshot&lt;br&gt;+ get(id: int): Booking&lt;br&gt;+ restore(snapshot: BookingSnapshot): void&lt;br&gt;+ removePending(id: int): void&lt;br&gt;+ restoreCreated(booking: Booking): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#eaf1fc;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="130" width="510" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="evt" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;notification.BookingEventType «enum»&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;CREATED, CONFIRMED, CHECKED_IN&lt;br&gt;CHECKED_OUT, CANCELLED, NO_SHOW&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="130" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="pub" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» BookingEventPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ publish(event: BookingEvent): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="130" width="510" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» BookingState (additional queries)&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ blocksDates(): boolean&lt;br&gt;+ countsForRevenue(): boolean&lt;br&gt;+ countsForOccupancy(): boolean&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#eaf1fc;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="455" width="510" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;«interface» AuditLog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;+ record(message: String): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="455" width="510" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="pimpl" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;InMemoryBookingEventPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- listeners: List&amp;lt;BookingEventListener&amp;gt;&lt;br&gt;+ subscribe(listener: BookingEventListener): void&lt;br&gt;+ publish(event: BookingEvent): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="455" width="510" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="hk" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;housekeeping.HousekeepingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- rooms: RoomRepository&lt;br&gt;- tasks: List&amp;lt;CleaningTask&amp;gt;&lt;br&gt;+ createTask(bookingId: int, roomNumber: int): void&lt;br&gt;+ removeTask(bookingId: int): void&lt;br&gt;+ listTasks(): List&amp;lt;CleaningTask&amp;gt;&lt;br&gt;+ markCleaned(taskId: int): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="790" width="510" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="aimpl" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;InMemoryAuditLog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;- entries: List&amp;lt;String&amp;gt;&lt;br&gt;+ record(message: String): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1eafa;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="645" y="790" width="510" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="alist" value="&lt;div style=&quot;padding:8px;text-align:center&quot;&gt;&lt;b&gt;AuditLogListener / CommandHistory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #94a3b8;padding:8px;line-height:1.5&quot;&gt;Both receive the same AuditLog interface.&lt;br&gt;State events and execute/undo/redo are distinct records.&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f3f5f8;strokeColor=#64748b;fontSize=15;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="790" width="510" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="publishes successful events" edge="1" parent="1" source="bs" target="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="polymorphic rules" edge="1" parent="1" source="bs" target="state" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="undo checkout" edge="1" parent="1" source="bs" target="hk" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" edge="1" parent="1" source="pimpl" target="pub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="event dispatch" edge="1" parent="1" source="pimpl" target="evt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" source="aimpl" target="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="records" edge="1" parent="1" source="alist" target="audit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;fontSize=12;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="The service checks date and room preconditions and validates state before side effects. Undo checkout restores CHECKED_IN / OCCUPIED and removes the task; redo creates one task again. Refunded cancellations cannot be undone. See shared-contracts.md for remaining policy choices." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1100" width="1740" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="naeem-0" name="Naeem | 01 - Booking domain">
+    <mxGraphModel dx="1750" dy="1231" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1550" pageHeight="1010" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=24;" value="&lt;b&gt;HotelHub | Booking domain&lt;/b&gt;" vertex="1">
+          <mxGeometry height="35" width="1490" x="30" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=14;" value="Part B • Proposed design for discussion • Naeem / Booking &amp; Guest • External types are provisional contracts" vertex="1">
+          <mxGeometry height="45" width="1490" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#dbeafe;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" value="&lt;b&gt;package model&lt;/b&gt;" vertex="1">
+          <mxGeometry height="745" width="1170" x="25" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="guest" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;b&gt;Guest&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- name: String&lt;br&gt;- email: Email&lt;br&gt;- phone: String [0..1]&lt;br&gt;- membership: MembershipLevel&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ getEmail(): Email&lt;br&gt;+ getPhone(): Optional&amp;lt;String&amp;gt;&lt;br&gt;+ getMembership(): MembershipLevel&lt;/div&gt;" vertex="1">
+          <mxGeometry height="175" width="290" x="35" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="email" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«value object»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Email&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- value: String&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ Email(value: String)&lt;br&gt;+ value(): String&lt;/div&gt;" vertex="1">
+          <mxGeometry height="123" width="260" x="35" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="membership" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«enumeration»&lt;/span&gt;&lt;br&gt;&lt;b&gt;MembershipLevel&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;REGULAR&lt;br&gt;SILVER&lt;br&gt;GOLD&lt;/div&gt;" vertex="1">
+          <mxGeometry height="113" width="260" x="35" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;b&gt;Booking&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- id: int&lt;br&gt;- guest: Guest&lt;br&gt;- room: Room&lt;br&gt;- dates: DateRange&lt;br&gt;- extras: Set&amp;lt;BookingExtra&amp;gt;&lt;br&gt;- specialRequests: String [0..1]&lt;br&gt;- total: Money&lt;br&gt;- state: BookingState&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ getId(): int&lt;br&gt;+ getStatus(): BookingStatus&lt;br&gt;+ getTotal(): Money&lt;br&gt;+ getDates(): DateRange&lt;br&gt;+ getGuest(): Guest&lt;br&gt;+ getRoom(): Room&lt;br&gt;~ transitionTo(state: BookingState): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="330" width="345" x="395" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="builder" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Builder»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingBuilder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- guest: Guest&lt;br&gt;- room: Room&lt;br&gt;- dates: DateRange&lt;br&gt;- extras: Set&amp;lt;BookingExtra&amp;gt;&lt;br&gt;- specialRequests: String&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ guest(guest: Guest): BookingBuilder&lt;br&gt;+ room(room: Room): BookingBuilder&lt;br&gt;+ dates(dates: DateRange): BookingBuilder&lt;br&gt;+ addExtra(extra: BookingExtra): BookingBuilder&lt;br&gt;+ specialRequests(text: String): BookingBuilder&lt;br&gt;+ pricingContext(): PricingContext&lt;br&gt;+ build(id: int, total: Money): Booking&lt;/div&gt;" vertex="1">
+          <mxGeometry height="285" width="365" x="780" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dates" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«value object»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DateRange&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- checkIn: LocalDate&lt;br&gt;- checkOut: LocalDate&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ DateRange(in: LocalDate, out: LocalDate)&lt;br&gt;+ checkIn(): LocalDate&lt;br&gt;+ checkOut(): LocalDate&lt;br&gt;+ nights(): long&lt;br&gt;+ overlaps(other: DateRange): boolean&lt;/div&gt;" vertex="1">
+          <mxGeometry height="185" width="345" x="380" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="extra" parent="model" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e8f1fc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«enumeration»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingExtra&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;EXTRA_BED&lt;br&gt;AIRPORT_PICKUP&lt;br&gt;LATE_CHECKOUT&lt;/div&gt;" vertex="1">
+          <mxGeometry height="113" width="315" x="800" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="external" parent="1" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#e5e7eb;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" value="&lt;b&gt;Other team modules (references)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="745" width="300" x="1220" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="room" parent="external" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«external / Noor»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Room&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ getNumber(): int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="79" width="260" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="money" parent="external" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«external / Noor»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Money&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="260" x="20" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="state" parent="external" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«see Naeem detail 3»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingState&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="260" x="20" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="status" parent="external" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«see Naeem detail 3»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingStatus&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="260" x="20" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" target="guest" value="guest">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1m0" connectable="0" parent="e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1m1" connectable="0" parent="e1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="guest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=1;endArrow=none;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="email" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2m0" connectable="0" parent="e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2m1" connectable="0" parent="e2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="guest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="membership" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="390" />
+              <mxPoint x="350" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3m0" connectable="0" parent="e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3m1" connectable="0" parent="e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" target="dates" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4m0" connectable="0" parent="e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4m1" connectable="0" parent="e4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="extra" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5m0" connectable="0" parent="e5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5m1" connectable="0" parent="e5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="builder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="booking" value="«creates»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="room" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="100" />
+              <mxPoint x="1200" y="100" />
+              <mxPoint x="1200" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7m0" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7m1" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="money" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="505" />
+              <mxPoint x="1205" y="505" />
+              <mxPoint x="1205" y="352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8m0" connectable="0" parent="e8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8m1" connectable="0" parent="e8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=1;exitY=0.95;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="state" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="545" />
+              <mxPoint x="1200" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9m0" connectable="0" parent="e9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9m1" connectable="0" parent="e9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="booking" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=0.98;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="status" value="returns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="730" />
+              <mxPoint x="1205" y="730" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fffbea;strokeColor=#c4a75d;fontColor=#3f3b2e;fontSize=12;align=left;spacing=8;verticalAlign=top;" value="Design rules: Email and DateRange are immutable. Dates are [check-in, check-out), checkout must be later. Builder validates required fields. Booking stores the final price at creation. Room, Money and shared API names must be confirmed with Noor." vertex="1">
+          <mxGeometry height="90" width="1475" x="35" y="875" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="naeem-1" name="Naeem | 02 - Booking service">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1030" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;HotelHub | Booking service &amp; persistence&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1440" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Constructor injection • Dependencies on team contracts • No real database" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="54" width="1440" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="&lt;b&gt;package service / repository / ui&lt;/b&gt;" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#dcfce7;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="25" y="115" width="850" height="745" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="&lt;b&gt;Cross-package contracts / external references&lt;/b&gt;" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#e5e7eb;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="115" width="570" height="745" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;b&gt;ReceptionistMenu&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- service: BookingService&lt;br&gt;- history: CommandHistory&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ run(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fce8ed;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="svc">
+          <mxGeometry x="25" y="45" width="320" height="107" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;b&gt;BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- bookings: BookingRepository&lt;br&gt;- rooms: RoomRepository&lt;br&gt;- pricing: PricingService&lt;br&gt;- payments: PaymentService&lt;br&gt;- events: BookingEventPublisher&lt;br&gt;- housekeeping: HousekeepingService&lt;br&gt;- clock: Clock&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ create(builder: BookingBuilder): Booking&lt;br&gt;+ pay(id: int): void&lt;br&gt;+ checkIn(id: int): void&lt;br&gt;+ checkOut(id: int): void&lt;br&gt;+ cancel(id: int): Money&lt;br&gt;+ markNoShow(id: int): void&lt;br&gt;+ get(id: int): Booking&lt;br&gt;+ restore(snapshot: BookingSnapshot): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e5f4ec;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="svc">
+          <mxGeometry x="395" y="45" width="430" height="311" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«interface»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ save(booking: Booking): void&lt;br&gt;+ findById(id: int): Optional&amp;lt;Booking&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Booking&amp;gt;&lt;br&gt;+ remove(id: int): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e5f4ec;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="svc">
+          <mxGeometry x="25" y="285" width="330" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mem" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;b&gt;InMemoryBookingRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- data: Map&amp;lt;Integer, Booking&amp;gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ save(booking: Booking): void&lt;br&gt;+ findById(id: int): Optional&amp;lt;Booking&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Booking&amp;gt;&lt;br&gt;+ remove(id: int): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#e5f4ec;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="svc">
+          <mxGeometry x="25" y="520" width="330" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«see Naeem detail 4»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommandHistory&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="svc">
+          <mxGeometry x="385" y="530" width="220" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="rooms" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«interface / Noor»&lt;/span&gt;&lt;br&gt;&lt;b&gt;RoomRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ findById(id: int): Optional&amp;lt;Room&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="20" y="45" width="260" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="pricing" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Noor»&lt;/span&gt;&lt;br&gt;&lt;b&gt;PricingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ calculate(builder: BookingBuilder): Money&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="295" y="45" width="260" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Kinda»&lt;/span&gt;&lt;br&gt;&lt;b&gt;PaymentService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ pay(booking: Booking): boolean&lt;br&gt;+ refund(booking: Booking): Money&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="20" y="210" width="260" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="events" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«interface / Kinda»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingEventPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ publish(event: BookingEvent): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="295" y="210" width="260" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="house" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Kinda»&lt;/span&gt;&lt;br&gt;&lt;b&gt;HousekeepingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ removeTask(bookingId: int): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="20" y="375" width="260" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="clock" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«java.time»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Clock&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="295" y="375" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«see Naeem detail 1»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Booking&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="20" y="540" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«see Naeem detail 3»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingState&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="ext">
+          <mxGeometry x="295" y="540" width="260" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui" target="history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="330" />
+              <mxPoint x="395" y="665" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=1;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="mem" target="repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="rooms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.20500000000000002;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="pricing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.31;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="pay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.41500000000000004;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="events">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.52;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="house">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=1;exitY=0.625;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="clock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.73;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="booking">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.835;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="service" target="state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Service coordinates booking validation and room availability, calls the State policy before effects, uses the injected clock, and publishes successful state transitions. On payment decline the state remains pending. Repository returns an unmodifiable list. Refunds use the original payment provider. External signatures shown here are discussion proposals, not implemented APIs." style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fffbea;strokeColor=#c4a75d;fontColor=#3f3b2e;fontSize=12;align=left;spacing=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="35" y="875" width="1430" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="naeem-2" name="Naeem | 03 - Booking state">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="990" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;HotelHub | State pattern&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1440" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Each concrete state owns allowed transitions; the service coordinates business checks and side effects." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="54" width="1440" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="statepkg" value="&lt;b&gt;package state&lt;/b&gt;" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#ede9fe;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="25" y="110" width="1450" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="state" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«interface / State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;br&gt;+ pay(): BookingState&lt;br&gt;+ checkIn(): BookingState&lt;br&gt;+ checkOut(): BookingState&lt;br&gt;+ cancel(): BookingState&lt;br&gt;+ markNoShow(): BookingState&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="510" y="45" width="420" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="base" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«abstract / State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;AbstractBookingState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ pay(): BookingState&lt;br&gt;+ checkIn(): BookingState&lt;br&gt;+ checkOut(): BookingState&lt;br&gt;+ cancel(): BookingState&lt;br&gt;+ markNoShow(): BookingState&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="510" y="255" width="420" height="147" as="geometry" />
+        </mxCell>
+        <mxCell id="PendingState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;PendingState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;br&gt;+ pay(): BookingState&lt;br&gt;+ cancel(): BookingState&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="15" y="480" width="225" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="PendingState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="153" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ConfirmedState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;ConfirmedState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;br&gt;+ checkIn(): BookingState&lt;br&gt;+ cancel(): BookingState&lt;br&gt;+ markNoShow(): BookingState&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="253" y="480" width="225" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ConfirmedState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="391" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CheckedInState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CheckedInState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;br&gt;+ checkOut(): BookingState&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="491" y="480" width="225" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckedInState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="629" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CheckedOutState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CheckedOutState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="729" y="480" width="225" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckedOutState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="867" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CancelledState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CancelledState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="967" y="480" width="225" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CancelledState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1105" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NoShowState" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;NoShowState&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ status(): BookingStatus&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="1205" y="480" width="225" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="NoShowState" target="base">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1343" y="565" />
+              <mxPoint x="745" y="565" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="status" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«enumeration»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingStatus&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;PENDING&lt;br&gt;CONFIRMED&lt;br&gt;CHECKED_IN&lt;br&gt;CHECKED_OUT&lt;br&gt;CANCELLED&lt;br&gt;NO_SHOW&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#eee7fa;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="statepkg">
+          <mxGeometry x="1030" y="45" width="360" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="base" target="state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="returns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="state" target="status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="Default actions in AbstractBookingState throw InvalidStateTransitionException. Pending.pay → Confirmed (only after successful payment). Confirmed.checkIn → CheckedIn (correct date, clean room). CheckedIn.checkOut → CheckedOut (dirty room + task). Pending/Confirmed.cancel → Cancelled (refund policy). Confirmed.markNoShow → NoShow (on/after check-in; no refund). Terminal states reject actions. Undo uses guarded restoration, not ordinary State transitions." style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fffbea;strokeColor=#c4a75d;fontColor=#3f3b2e;fontSize=12;align=left;spacing=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="35" y="855" width="1430" height="100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="naeem-3" name="Naeem | 04 - Command and undo">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1010" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;HotelHub | Command pattern&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=24;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1440" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Receptionist actions • Multi-level undo and redo • Audit integration" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#24364b;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="54" width="1440" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="cmd" value="&lt;b&gt;package command&lt;/b&gt;" style="swimlane;html=1;startSize=27;horizontal=1;rounded=0;fillColor=#ffedd5;swimlaneFillColor=#ffffff;strokeColor=#a0aec0;fontColor=#24364b;fontSize=13;collapsible=0;" vertex="1" parent="1">
+          <mxGeometry x="25" y="115" width="1450" height="730" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Invoker»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommandHistory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- undoStack: Deque&amp;lt;Command&amp;gt;&lt;br&gt;- redoStack: Deque&amp;lt;Command&amp;gt;&lt;br&gt;- audit: AuditLog&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(command: Command): void&lt;br&gt;+ undo(): void&lt;br&gt;+ redo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="25" y="45" width="340" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="command" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«interface / Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Command&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(): void&lt;br&gt;+ undo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="550" y="45" width="300" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="snapshot" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«value object / proposed»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingSnapshot&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- bookingId: int&lt;br&gt;- previousState: BookingState&lt;br&gt;- previousRoomStatus: RoomStatus&lt;br&gt;- taskId: Integer [0..1]&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="1045" y="45" width="360" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="CreateBookingCommand" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CreateBookingCommand&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- service: BookingService&lt;br&gt;- builder: BookingBuilder&lt;br&gt;- bookingId: int&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(): void&lt;br&gt;+ undo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="20" y="320" width="325" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CreateBookingCommand" target="command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="207" y="385" />
+              <mxPoint x="725" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CheckInCommand" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CheckInCommand&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- service: BookingService&lt;br&gt;- bookingId: int&lt;br&gt;- before: BookingSnapshot&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(): void&lt;br&gt;+ undo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="375" y="320" width="325" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckInCommand" target="command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="562" y="385" />
+              <mxPoint x="725" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CheckOutCommand" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CheckOutCommand&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- service: BookingService&lt;br&gt;- bookingId: int&lt;br&gt;- before: BookingSnapshot&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(): void&lt;br&gt;+ undo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="730" y="320" width="325" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckOutCommand" target="command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="917" y="385" />
+              <mxPoint x="725" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="CancelBookingCommand" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CancelBookingCommand&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;- service: BookingService&lt;br&gt;- bookingId: int&lt;br&gt;- before: BookingSnapshot&lt;br&gt;- refundPaid: boolean&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ execute(): void&lt;br&gt;+ undo(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#fff0dc;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="1085" y="320" width="325" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CancelBookingCommand" target="command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1272" y="385" />
+              <mxPoint x="725" y="385" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="service" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Receiver / Naeem detail 2»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BookingService&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="535" y="575" width="340" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;div style=&quot;text-align:center;padding:5px&quot;&gt;&lt;span style=&quot;font-size:11px&quot;&gt;«Kinda / proposed API»&lt;/span&gt;&lt;br&gt;&lt;b&gt;AuditLog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #718096;padding:5px 7px;text-align:left;line-height:1.35&quot;&gt;+ record(message: String): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=0;fillColor=#f1f3f5;strokeColor=#64748b;fontColor=#17263a;fontSize=12;overflow=hidden;" vertex="1" parent="cmd">
+          <mxGeometry x="25" y="575" width="340" height="79" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="history" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;startArrow=diamond;startFill=0;endArrow=none;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="history" target="command">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5m0" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e5">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5m1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e5">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="history" target="audit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="315" />
+              <mxPoint x="45" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CreateBookingCommand" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.4;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckInCommand" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.6000000000000001;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckOutCommand" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=open;endFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="CancelBookingCommand" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.2;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckInCommand" target="snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e11">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11m1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e11">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.45;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CheckOutCommand" target="snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e12">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12m1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e12">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#52657b;fontColor=#334155;fontSize=11;labelBackgroundColor=#ffffff;endArrow=none;exitX=0.95;exitY=0;exitDx=0;exitDy=0;entryX=0.7;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="CancelBookingCommand" target="snapshot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13m0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e13">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13m1" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=11;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e13">
+          <mxGeometry x="0.85" y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rules" value="History records only successful operations; undo and redo move a command between stacks only on success. New execution clears redo. Undo check-out restores CHECKED_IN and OCCUPIED and removes its housekeeping task (reject if restoration would violate rules). Refunded cancellation cannot be undone. Redo rechecks rules. Create undo must reject unsafe removal of a paid/used booking. Record execute, undo and redo in audit. Confirm snapshot and event contracts with Kinda." style="shape=note;whiteSpace=wrap;html=1;size=12;fillColor=#fffbea;strokeColor=#c4a75d;fontColor=#3f3b2e;fontSize=12;align=left;spacing=8;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="35" y="860" width="1430" height="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="noor-0" name="Noor | 01 - Module overview">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="01 - Module overview" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1740" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Draft for design checkpoint. External contracts are provisional. Solid triangle = inheritance; dashed triangle = realization; dashed open arrow = dependency; diamond = whole/part. No implementation yet." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1110" width="1730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ui" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;ManagerMenu&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="rooms" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;Room domain / Factory&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="420" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pricing" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;PricingService / Strategy&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="420" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;ReportService&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="420" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;PaymentService (Kinda)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="420" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;RoomRepository&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="790" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;PriceCalculator / Decorator&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="470" y="790" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="book" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;BookingRepository (Naeem)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="900" y="790" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="refund" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«module reference»&lt;br&gt;&lt;b&gt;Refund records (Kinda)&lt;/b&gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="790" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="ui" target="pricing" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="ui" target="report" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="ui" target="pay" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="rooms" target="repo" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="pricing" target="calc" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="report" target="repo" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" source="report" target="book" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" source="report" target="refund" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="noor-1" name="Noor | 02 - Rooms and Factory Method">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="02 - Rooms and Factory Method" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1740" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="package model" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="80" width="850" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="factory" value="package factory / repository" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="80" width="870" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Room status is independent of type. Loader parses TYPE;NUMBER[;STATUS], defaults to AVAILABLE and looks up a registered factory by type. Main registers factories; adding a type does not modify the loader. BookingService rejects maintenance bookings and dirty check-ins." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1110" width="1730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="room" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«abstract / Product»&lt;br&gt;&lt;b&gt;Room&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- number: int&lt;br&gt;- status: RoomStatus&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ getNumber(): int&lt;br&gt;+ getStatus(): RoomStatus&lt;br&gt;+ setStatus(status: RoomStatus): void&lt;br&gt;+ charges(nights: long): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="model">
+          <mxGeometry x="240" y="65" width="340" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="single" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Product»&lt;br&gt;&lt;b&gt;SingleRoom&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ charges(nights: long): BigDecimal&lt;br&gt;50 × nights&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="model">
+          <mxGeometry x="15" y="410" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="single" target="room" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="double" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Product»&lt;br&gt;&lt;b&gt;DoubleRoom&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ charges(nights: long): BigDecimal&lt;br&gt;(80 + 10) × nights&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="model">
+          <mxGeometry x="290" y="410" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="double" target="room" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="suite" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Product»&lt;br&gt;&lt;b&gt;SuiteRoom&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ charges(nights: long): BigDecimal&lt;br&gt;(150 + 30) × nights + 25&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="model">
+          <mxGeometry x="565" y="410" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="suite" target="room" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="status" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«enumeration»&lt;br&gt;&lt;b&gt;RoomStatus&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;AVAILABLE&lt;br&gt;OCCUPIED&lt;br&gt;DIRTY&lt;br&gt;MAINTENANCE&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="model">
+          <mxGeometry x="260" y="710" width="300" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="room" target="status" edge="1" value="status" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4m0" parent="e4" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e4m1" parent="e4" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="creator" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«abstract / Creator»&lt;br&gt;&lt;b&gt;RoomFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ create(number: int, status: RoomStatus): Room&lt;br&gt;# makeRoom(number: int): Room&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="255" y="55" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="sf" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Creator»&lt;br&gt;&lt;b&gt;SingleRoomFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;# makeRoom(number: int): Room&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="15" y="270" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="sf" target="creator" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="sf" target="single" edge="1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="df" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Creator»&lt;br&gt;&lt;b&gt;DoubleRoomFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;# makeRoom(number: int): Room&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="300" y="270" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" source="df" target="creator" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" source="df" target="double" edge="1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uf" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Creator»&lt;br&gt;&lt;b&gt;SuiteRoomFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;# makeRoom(number: int): Room&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="585" y="270" width="270" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" source="uf" target="creator" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" parent="1" source="uf" target="suite" edge="1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="loader" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;RoomLoader&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- factories: Map&amp;lt;String, RoomFactory&amp;gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ load(path: Path): List&amp;lt;Room&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="20" y="490" width="390" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" parent="1" source="loader" target="creator" edge="1" value="registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11m0" parent="e11" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e11m1" parent="e11" value="1..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;RoomRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ findById(id: int): Optional&amp;lt;Room&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Room&amp;gt;&lt;br&gt;+ save(room: Room): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="460" y="490" width="380" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="mem" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;InMemoryRoomRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- data: Map&amp;lt;Integer, Room&amp;gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ findById(id: int): Optional&amp;lt;Room&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Room&amp;gt;&lt;br&gt;+ save(room: Room): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="factory">
+          <mxGeometry x="460" y="750" width="380" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" parent="1" source="mem" target="repo" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" parent="1" source="mem" target="room" edge="1" value="stores" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;startArrow=diamond;startFill=0;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13m0" parent="e13" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e13m1" parent="e13" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="noor-2" name="Noor | 03 - Pricing Strategy and Money">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="03 - Pricing Strategy and Money" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1740" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="package pricing" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="80" width="1150" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="m" value="package model / external" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="80" width="570" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Order: room + extras → policy adjustments → VAT ×1.16 → Money rounds HALF_UP to 2 decimals. Intermediate values remain BigDecimal without rounding. Standard uses check-in month, nights and membership. Ramadan replaces all Standard adjustments. Existing Booking.total remains unchanged." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1110" width="1730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;PricingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- strategy: PricingStrategy&lt;br&gt;- calculators: PriceCalculatorFactory&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ setStrategy(strategy: PricingStrategy): void&lt;br&gt;+ calculate(builder: BookingBuilder): Money&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="380" y="60" width="390" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="strategy" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«interface / Strategy»&lt;br&gt;&lt;b&gt;PricingStrategy&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ adjust(subtotal: BigDecimal, context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="390" y="365" width="380" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="svc" target="strategy" edge="1" value="active" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1m0" parent="e1" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e1m1" parent="e1" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="standard" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Strategy»&lt;br&gt;&lt;b&gt;StandardPricing&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ adjust(subtotal: BigDecimal, context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="55" y="670" width="460" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="ramadan" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Strategy»&lt;br&gt;&lt;b&gt;RamadanPricing&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ adjust(subtotal: BigDecimal, context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="625" y="670" width="460" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="standard" target="strategy" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="ramadan" target="strategy" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="money" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«immutable value object»&lt;br&gt;&lt;b&gt;Money&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- amount: BigDecimal {readOnly}&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ Money(amount: BigDecimal)&lt;br&gt;+ amount(): BigDecimal&lt;br&gt;+ add(other: Money): Money&lt;br&gt;+ subtract(other: Money): Money&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="m">
+          <mxGeometry x="50" y="60" width="460" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="svc" target="money" edge="1" value="returns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="context" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«immutable input»&lt;br&gt;&lt;b&gt;PricingContext&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- room: Room&lt;br&gt;- dates: DateRange&lt;br&gt;- membership: MembershipLevel&lt;br&gt;- extras: Set&amp;lt;BookingExtra&amp;gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ nights(): long&lt;br&gt;+ checkIn(): LocalDate&lt;br&gt;+ membership(): MembershipLevel&lt;br&gt;+ room(): Room&lt;br&gt;+ extras(): Set&amp;lt;BookingExtra&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="m">
+          <mxGeometry x="50" y="365" width="460" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="strategy" target="context" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="svc" target="context" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="builder" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Naeem / proposed accessor»&lt;br&gt;&lt;b&gt;BookingBuilder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ pricingContext(): PricingContext&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="m">
+          <mxGeometry x="50" y="760" width="460" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" source="svc" target="builder" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cf" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«see Noor detail 4»&lt;br&gt;&lt;b&gt;PriceCalculatorFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ create(extras: Set&amp;lt;BookingExtra&amp;gt;): PriceCalculator&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="35" y="60" width="310" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" source="svc" target="cf" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8m0" parent="e8" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e8m1" parent="e8" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="noor-3" name="Noor | 04 - Extras Decorator">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="04 - Extras Decorator" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1740" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="package pricing / extras" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="80" width="1750" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="All calculators return unrounded BigDecimal. Extras can wrap in any order. BaseRoomPrice delegates to Room.charges(nights). Factory uses registered decorator functions keyed by BookingExtra; no room-type branching. Special requests are text, not a priced extra." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1110" width="1730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«interface / Component»&lt;br&gt;&lt;b&gt;PriceCalculator&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="650" y="55" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="base" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Component»&lt;br&gt;&lt;b&gt;BaseRoomPrice&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="80" y="350" width="430" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="base" target="calc" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="decor" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«abstract / Decorator»&lt;br&gt;&lt;b&gt;ExtraDecorator&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;# wrapped: PriceCalculator&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="650" y="350" width="450" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="decor" target="calc" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="decor" target="calc" edge="1" value="wraps" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3m0" parent="e3" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e3m1" parent="e3" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="factory" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;PriceCalculatorFactory&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- base: PriceCalculator&lt;br&gt;- decorators: Map&amp;lt;BookingExtra, UnaryOperator&amp;lt;PriceCalculator&amp;gt;&amp;gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ create(extras: Set&amp;lt;BookingExtra&amp;gt;): PriceCalculator&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="1210" y="55" width="500" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="factory" target="calc" edge="1" value="builds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bed" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Decorator»&lt;br&gt;&lt;b&gt;ExtraBedDecorator&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;br&gt;adds 15 × nights&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="120" y="700" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="bed" target="decor" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="airport" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Decorator»&lt;br&gt;&lt;b&gt;AirportPickupDecorator&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;br&gt;adds 20 once&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="670" y="700" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="airport" target="decor" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="late" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«Concrete Decorator»&lt;br&gt;&lt;b&gt;LateCheckoutDecorator&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ calculate(context: PricingContext): BigDecimal&lt;br&gt;adds 25 once&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="1220" y="700" width="450" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" source="late" target="decor" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="noor-4" name="Noor | 05 - Reports and Manager Menu">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1800" pageHeight="1250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="05 - Reports and Manager Menu" style="text;html=1;fontSize=26;fontStyle=1;align=left;fontColor=#24364b;" vertex="1" parent="1">
+          <mxGeometry x="30" y="15" width="1740" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="package report / ui" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="25" y="80" width="1100" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="ext" value="External contracts / team modules" style="swimlane;html=1;startSize=30;fillColor=#e0e7ff;swimlaneFillColor=#ffffff;strokeColor=#94a3b8;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="80" width="620" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Occupancy = booked room-nights within selected month / (all rooms × days in month). Revenue = qualifying booking totals minus refunds. Proposed month attribution: check-in month for booking totals and refund transaction month for refunds; confirm with instructor. Exclude cancelled/no-show/pending from occupancy provisionally; confirm. Manager switches pricing and payment provider, prints and exports reports." style="shape=note;html=1;whiteSpace=wrap;align=left;spacing=12;fillColor=#fff8dc;strokeColor=#c4a75d;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="35" y="1110" width="1730" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;ManagerMenu&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- pricing: PricingService&lt;br&gt;- reports: ReportService&lt;br&gt;- exporter: ReportExporter&lt;br&gt;- payments: PaymentService&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ run(): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="30" y="55" width="440" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;ReportService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- rooms: RoomRepository&lt;br&gt;- bookings: BookingRepository&lt;br&gt;- refunds: RefundRepository&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ generate(month: YearMonth): MonthlyReport&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="580" y="55" width="480" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" source="menu" target="report" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1m0" parent="e1" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e1m1" parent="e1" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="monthly" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«immutable result»&lt;br&gt;&lt;b&gt;MonthlyReport&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;- month: YearMonth&lt;br&gt;- bookedRoomNights: long&lt;br&gt;- capacityRoomNights: long&lt;br&gt;- occupancyRate: BigDecimal&lt;br&gt;- revenue: Money&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ occupancyRate(): BigDecimal&lt;br&gt;+ revenue(): Money&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="580" y="410" width="480" height="225" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" source="report" target="monthly" edge="1" value="creates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="export" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«interface»&lt;br&gt;&lt;b&gt;ReportExporter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ export(report: MonthlyReport, path: Path): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="30" y="410" width="440" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" source="menu" target="export" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3m0" parent="e3" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e3m1" parent="e3" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" parent="1" source="export" target="monthly" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=open;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="text" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;&lt;b&gt;TextReportExporter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ export(report: MonthlyReport, path: Path): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="p">
+          <mxGeometry x="30" y="750" width="440" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" parent="1" source="text" target="export" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;dashed=1;endArrow=block;endFill=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rooms" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«reference»&lt;br&gt;&lt;b&gt;RoomRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ findAll(): List&amp;lt;Room&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="ext">
+          <mxGeometry x="35" y="40" width="550" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" parent="1" source="report" target="rooms" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6m0" parent="e6" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e6m1" parent="e6" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="book" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«reference»&lt;br&gt;&lt;b&gt;BookingRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ findAll(): List&amp;lt;Booking&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="ext">
+          <mxGeometry x="35" y="225" width="550" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" parent="1" source="report" target="book" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7m0" parent="e7" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e7m1" parent="e7" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="refund" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«shared / proposed»&lt;br&gt;&lt;b&gt;RefundRepository&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ findByMonth(month: YearMonth): List&amp;lt;RefundRecord&amp;gt;&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="ext">
+          <mxGeometry x="35" y="410" width="550" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" parent="1" source="report" target="refund" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8m0" parent="e8" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e8m1" parent="e8" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="price" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«reference»&lt;br&gt;&lt;b&gt;PricingService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ setStrategy(strategy: PricingStrategy): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="ext">
+          <mxGeometry x="35" y="595" width="550" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" parent="1" source="menu" target="price" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9m0" parent="e9" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e9m1" parent="e9" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="pay" value="&lt;div style=&quot;text-align:center;padding:6px&quot;&gt;«shared / proposed»&lt;br&gt;&lt;b&gt;PaymentService&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #64748b;padding:6px;line-height:1.4&quot;&gt;+ setGateway(gateway: PaymentGateway): void&lt;/div&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#f1f5ff;strokeColor=#64748b;fontSize=13;spacing=0;" vertex="1" parent="ext">
+          <mxGeometry x="35" y="780" width="550" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" parent="1" source="menu" target="pay" edge="1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;labelBackgroundColor=#ffffff;fontSize=12;endArrow=none;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10m0" parent="e10" value="0..*" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="-0.85" y="-12" as="geometry" />
+        </mxCell>
+        <mxCell id="e10m1" parent="e10" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;labelBackgroundColor=#ffffff;fontSize=12;">
+          <mxGeometry relative="1" x="0.85" y="-12" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="kinda-0" name="Kinda | Payment and Refund">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageScale="1" pageWidth="1190" pageHeight="745">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="HotelHub | Payment and Refund · Draft" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="18" width="900" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;service.BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;Team interface under review&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="88" width="270" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;payment.PaymentService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− activeGateway : PaymentGateway&lt;br&gt;− refundPolicy : RefundPolicy&lt;br&gt;− clock : Clock&lt;br&gt;+ pay(booking : Booking) : boolean&lt;br&gt;+ refund(booking : Booking) : Money&lt;br&gt;+ setGateway(gateway : PaymentGateway) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="447" y="73" width="300" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="receipt" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;payment.PaymentReceipt&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− gateway : PaymentGateway&lt;br&gt;− providerReference : String (optional)&lt;br&gt;− paidAmount : Money&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="895" y="88" width="260" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Target»&lt;br&gt;payment.PaymentGateway&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ charge(bookingId : int, amount : Money) : PaymentReceipt&lt;br&gt;+ refund(receipt : PaymentReceipt, amount : Money) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="275" width="270" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Strategy»&lt;br&gt;payment.RefundPolicy&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ calculate(paid, daysUntilCheckIn, level) : BigDecimal&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EBF5EF;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="275" width="265" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Adapter»&lt;br&gt;payment.PayFastAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− client : PayFastClient&lt;br&gt;+ charge(bookingId : int, amount : Money) : PaymentReceipt&lt;br&gt;+ refund(receipt : PaymentReceipt, amount : Money) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="438" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="global" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Adapter»&lt;br&gt;payment.GlobalPayAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− gateway : GlobalPayGateway&lt;br&gt;+ charge(bookingId : int, amount : Money) : PaymentReceipt&lt;br&gt;+ refund(receipt : PaymentReceipt, amount : Money) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="330" y="438" width="260" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteStrategy»&lt;br&gt;payment.HotelRefundPolicy&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ calculate(paid, daysUntilCheckIn, level) : BigDecimal&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EBF5EF;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="438" width="265" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="pfSDK" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«SDK» PayFastClient&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ makeTxn(merchantKey, cents, currency)&lt;br&gt;+ reverseTxn(merchantKey, cents)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="601" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="gpSDK" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«SDK» GlobalPayGateway&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ charge(token, amount, currency, reference)&lt;br&gt;+ refund(token, transactionId, amount)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="330" y="601" width="280" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A declined charge leaves the booking PENDING. Adapters translate SDK failures to project-level errors. A refund uses the receipt’s original gateway, even after a provider switch. Skip SDK refunds of zero." style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=#C4CFDF;fillColor=#F5F7FB;fontSize=12;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="675" y="580" width="480" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="booking-service" value="pay / refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="booking" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-receipt" value="creates / uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="service" target="receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-gateway" value="1 active gateway per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;exitX=0.15;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="service" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-policy" value="1 refund policy per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;exitX=0.85;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="service" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast-gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="payfast" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="global-gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="global" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules-policy" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="rules" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast-pfSDK" value="delegates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="payfast" target="pfSDK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="global-gpSDK" value="delegates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="global" target="gpSDK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-gatewayfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-gateway">
+          <mxGeometry x="-0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-gatewayto" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-gateway">
+          <mxGeometry x="0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-policyfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-policy">
+          <mxGeometry x="-0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-policyto" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-policy">
+          <mxGeometry x="0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="kinda-1" name="Kinda | Notifications and Housekeeping">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageScale="1" pageWidth="1190" pageHeight="795">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="HotelHub | Notifications and Housekeeping · Draft" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="18" width="980" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;service.BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;Publishes booking events&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="100" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Concrete Subject»&lt;br&gt;notification.InMemoryBookingEventPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− listeners : List of BookingEventListener&lt;br&gt;+ subscribe(listener) : void&lt;br&gt;+ publish(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="330" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;notification.BookingEvent&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− bookingId : int&lt;br&gt;− roomNumber : int&lt;br&gt;− kind : BookingEventType&lt;br&gt;− guestEmail : Email&lt;br&gt;− phone : String (optional)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="80" width="270" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="listener" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Observer»&lt;br&gt;notification.BookingEventListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event : BookingEvent) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="245" width="330" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;EmailListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sms" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;SmsListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;AuditLogListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="house" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;HousekeepingListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="command" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;command.CheckOutCommand&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ undo() : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="594" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;ui.HousekeepingMenu&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ run() : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="594" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;housekeeping.HousekeepingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ createTask(bookingId, roomNumber) : void&lt;br&gt;+ removeTask(bookingId : int) : void&lt;br&gt;+ listTasks() : List of CleaningTask&lt;br&gt;+ markCleaned(taskId) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="541" width="270" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="task" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;housekeeping.CleaningTask&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− id : int&lt;br&gt;− bookingId : int&lt;br&gt;− roomNumber : int&lt;br&gt;− completed : boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="688" width="270" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="SMS requires a phone number. The housekeeping listener creates a task only on checkout. Marking a task cleaned sets the room to AVAILABLE. Agree on an audit entry point for execute, undo, and redo with the Command owner." style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=#C4CFDF;fillColor=#F5F7FB;fontSize=12;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="32" y="700" width="745" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="booking-publisher" value="publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="booking" target="publisher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-event" value="publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="publisher" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-listener" value="0..* listeners per publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;" edge="1" parent="1" source="publisher" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.16;entryY=1;" edge="1" parent="1" source="email" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sms-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.39;entryY=1;" edge="1" parent="1" source="sms" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="audit-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.61;entryY=1;" edge="1" parent="1" source="audit" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="house-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.84;entryY=1;" edge="1" parent="1" source="house" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="house-tasks" value="creates task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="house" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="command-tasks" value="removes task on undo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;exitX=0.75;exitY=0;entryX=0;entryY=0.24;" edge="1" parent="1" source="command" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-tasks" value="lists / marks cleaned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.7;entryX=0;entryY=0.75;" edge="1" parent="1" source="menu" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks-task" value="0..* tasks per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;" edge="1" parent="1" source="tasks" target="task">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-listenerfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="publisher-listener">
+          <mxGeometry x="-0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-listenerto" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="publisher-listener">
+          <mxGeometry x="0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks-taskfrom" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="tasks-task">
+          <mxGeometry x="-0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks-taskto" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="tasks-task">
+          <mxGeometry x="0.82" y="12" relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
