@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="payment" name="Payment and Refund">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageScale="1" pageWidth="1190" pageHeight="745">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="HotelHub | Payment and Refund · Draft" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="18" width="900" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;booking.BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;Team interface under review&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="88" width="270" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="service" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;payment.PaymentService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− activeGateway : PaymentGateway&lt;br&gt;− refundPolicy : RefundPolicy&lt;br&gt;− clock : Clock&lt;br&gt;+ pay(booking : Booking) : boolean&lt;br&gt;+ refund(booking : Booking) : Money&lt;br&gt;+ selectProvider(gateway) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="447" y="73" width="300" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="receipt" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;payment.PaymentReceipt&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− gateway : PaymentGateway&lt;br&gt;− providerReference : String (optional)&lt;br&gt;− paidAmount : BigDecimal&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="895" y="88" width="260" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Target»&lt;br&gt;payment.PaymentGateway&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ charge(amount) : PaymentReceipt&lt;br&gt;+ refund(receipt, amount) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="140" y="275" width="270" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Strategy»&lt;br&gt;payment.RefundPolicy&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ calculate(paid, daysUntilCheckIn, level) : BigDecimal&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EBF5EF;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="275" width="265" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Adapter»&lt;br&gt;payment.PayFastAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− client : PayFastClient&lt;br&gt;+ charge(amount) : PaymentReceipt&lt;br&gt;+ refund(receipt, amount) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="438" width="260" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="global" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Adapter»&lt;br&gt;payment.GlobalPayAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− gateway : GlobalPayGateway&lt;br&gt;+ charge(amount) : PaymentReceipt&lt;br&gt;+ refund(receipt, amount) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="330" y="438" width="260" height="113" as="geometry" />
+        </mxCell>
+        <mxCell id="rules" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteStrategy»&lt;br&gt;payment.HotelRefundPolicy&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ calculate(paid, daysUntilCheckIn, level) : BigDecimal&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EBF5EF;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="890" y="438" width="265" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="pfSDK" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«SDK» PayFastClient&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ makeTxn(merchantKey, cents, currency)&lt;br&gt;+ reverseTxn(merchantKey, cents)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="601" width="260" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="gpSDK" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«SDK» GlobalPayGateway&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ charge(token, amount, currency, reference)&lt;br&gt;+ refund(token, transactionId, amount)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="330" y="601" width="280" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="A declined charge leaves the booking PENDING. Adapters translate SDK failures to project-level errors. A refund uses the receipt’s original gateway, even after a provider switch. Skip SDK refunds of zero." style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=#C4CFDF;fillColor=#F5F7FB;fontSize=12;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="675" y="580" width="480" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="booking-service" value="pay / refund" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="booking" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-receipt" value="creates / uses" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="service" target="receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-gateway" value="1 active gateway per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;exitX=0.15;exitY=1;entryX=0.75;entryY=0;" edge="1" parent="1" source="service" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-policy" value="1 refund policy per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;exitX=0.85;exitY=1;entryX=0.25;entryY=0;" edge="1" parent="1" source="service" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast-gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;entryX=0.2;entryY=1;" edge="1" parent="1" source="payfast" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="global-gateway" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;entryX=0.8;entryY=1;" edge="1" parent="1" source="global" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rules-policy" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;" edge="1" parent="1" source="rules" target="policy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="payfast-pfSDK" value="delegates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="payfast" target="pfSDK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="global-gpSDK" value="delegates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="global" target="gpSDK">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      <mxCell id="service-gatewayfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-gateway"><mxGeometry x="-0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="service-gatewayto" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-gateway"><mxGeometry x="0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="service-policyfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-policy"><mxGeometry x="-0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="service-policyto" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="service-policy"><mxGeometry x="0.82" y="12" relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="observers" name="Notifications and Housekeeping">
+    <mxGraphModel dx="1200" dy="850" grid="1" page="1" pageScale="1" pageWidth="1190" pageHeight="795">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="HotelHub | Notifications and Housekeeping · Draft" style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=none;fillColor=none;fontSize=21;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="32" y="18" width="980" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="booking" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;booking.BookingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;Publishes booking events&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="100" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«Subject»&lt;br&gt;notification.BookingEventPublisher&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− listeners : List of BookingEventListener&lt;br&gt;+ subscribe(listener) : void&lt;br&gt;+ publish(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="80" width="330" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;notification.BookingEvent&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− bookingId : int&lt;br&gt;− roomNumber : int&lt;br&gt;− kind : BookingEventType&lt;br&gt;− guestEmail : Email&lt;br&gt;− phone : String (optional)&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="80" width="270" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="listener" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«interface, Observer»&lt;br&gt;notification.BookingEventListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event : BookingEvent) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="245" width="330" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="email" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;EmailListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="sms" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;SmsListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;AuditLogListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="house" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;«ConcreteObserver»&lt;br&gt;HousekeepingListener&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ onEvent(event) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="397" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="command" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;booking.CheckOutCommand&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ undo() : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="32" y="594" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="menu" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;ui.HousekeepingMenu&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ run() : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#F3F5F8;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="316" y="594" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;housekeeping.HousekeepingService&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;+ createTask(bookingId, roomNumber) : void&lt;br&gt;+ removeTask(bookingId : int) : void&lt;br&gt;+ listTasks() : List of CleaningTask&lt;br&gt;+ markCleaned(taskId) : void&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="541" width="270" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="task" value="&lt;div style='padding:6px;text-align:center'&gt;&lt;b&gt;housekeeping.CleaningTask&lt;/b&gt;&lt;/div&gt;&lt;div style='border-top:1px solid #9AA9BF;padding:5px;text-align:left'&gt;− id : int&lt;br&gt;− bookingId : int&lt;br&gt;− roomNumber : int&lt;br&gt;− completed : boolean&lt;/div&gt;" style="html=1;whiteSpace=wrap;align=left;verticalAlign=top;fillColor=#EAF1FC;strokeColor=#8194AF;fontColor=#18263C;fontSize=12;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="886" y="688" width="270" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="SMS requires a phone number. The housekeeping listener creates a task only on checkout. Marking a task cleaned sets the room to AVAILABLE. Agree on an audit entry point for execute, undo, and redo with the Command owner." style="html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontColor=#233759;strokeColor=#C4CFDF;fillColor=#F5F7FB;fontSize=12;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="32" y="700" width="745" height="73" as="geometry" />
+        </mxCell>
+        <mxCell id="booking-publisher" value="publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="booking" target="publisher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-event" value="publishes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="publisher" target="event">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="publisher-listener" value="0..* listeners per publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;" edge="1" parent="1" source="publisher" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="email-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.16;entryY=1;" edge="1" parent="1" source="email" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sms-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.39;entryY=1;" edge="1" parent="1" source="sms" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="audit-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.61;entryY=1;" edge="1" parent="1" source="audit" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="house-listener" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.84;entryY=1;" edge="1" parent="1" source="house" target="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="house-tasks" value="creates task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;" edge="1" parent="1" source="house" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="command-tasks" value="removes task on undo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;exitX=0.75;exitY=0;entryX=0;entryY=0.24;" edge="1" parent="1" source="command" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="menu-tasks" value="lists / marks cleaned" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.7;entryX=0;entryY=0.75;" edge="1" parent="1" source="menu" target="tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tasks-task" value="0..* tasks per service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#465A77;endArrow=open;endFill=0;" edge="1" parent="1" source="tasks" target="task">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      <mxCell id="publisher-listenerfrom" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="publisher-listener"><mxGeometry x="-0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="publisher-listenerto" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="publisher-listener"><mxGeometry x="0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="tasks-taskfrom" value="1" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="tasks-task"><mxGeometry x="-0.82" y="12" relative="1" as="geometry" /></mxCell><mxCell id="tasks-taskto" value="0..*" style="edgeLabel;html=1;resizable=0;" vertex="1" connectable="0" parent="tasks-task"><mxGeometry x="0.82" y="12" relative="1" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
