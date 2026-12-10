@@ -2,6 +2,8 @@
 
 ## Java 17 build
 
+### macOS isolated tests
+
 Use Temurin 17 and IntelliJ’s bundled Maven from the repository root:
 
 ```sh
@@ -10,7 +12,56 @@ export HOTELHUB_MAVEN="/Applications/IntelliJ IDEA.app/Contents/plugins/maven-pl
 sh hotelhub-app/src/isolated-test/run.sh
 ```
 
-The runner copies the application to a temporary workspace, then supplies test doubles for the missing teammate contracts. Those doubles and their tests live outside Maven’s standard source directories. After the real contracts land, use `"$HOTELHUB_MAVEN" -f hotelhub-app/pom.xml test` for the integrated app.
+The runner copies the application to a temporary workspace and supplies test doubles for the missing teammate contracts. Those doubles and their tests live outside Maven’s standard source directories.
+
+### Windows setup with PowerShell
+
+1. Install an Eclipse Temurin **JDK 17** and extract the Apache Maven binary distribution into a folder such as `C:\Tools`.
+2. Open PowerShell in the repository root. Replace the two example installation paths with your actual directories. Set `JAVA_HOME` to the JDK directory that contains `bin`.
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-17'
+$mavenHome = 'C:\Tools\apache-maven'
+$env:Path = "$env:JAVA_HOME\bin;$mavenHome\bin;$env:Path"
+java -version
+mvn.cmd -v
+```
+
+Both commands should report Java 17. These environment settings apply to the current PowerShell session. For new terminals, configure the same paths in Windows Environment Variables and reopen IntelliJ.
+
+### Windows isolated tests
+
+Run the following in the same PowerShell session from the repository root. It compiles and tests a temporary copy with the same test doubles as the macOS runner.
+
+```powershell
+$app = (Resolve-Path .\hotelhub-app).Path
+$suite = Join-Path $app 'src\isolated-test'
+$work = Join-Path $env:TEMP ("hotelhub-tests-" + [guid]::NewGuid())
+$src = Join-Path $work 'src'
+
+Get-ChildItem "$suite\fixtures" -Recurse -Filter '*.java' | ForEach-Object {
+    $relative = $_.FullName.Substring("$suite\fixtures\".Length)
+    if (Test-Path (Join-Path "$app\src\main\java" $relative)) {
+        throw "Real contract already present at $relative. Use the integrated build when the team contracts are ready."
+    }
+}
+
+New-Item -ItemType Directory -Path $src -Force | Out-Null
+Copy-Item "$app\pom.xml", '.\rooms.txt' -Destination $work
+Copy-Item "$app\src\main", "$app\src\test" -Destination $src -Recurse
+Copy-Item "$suite\fixtures\*" -Destination "$src\main\java" -Recurse -Force
+Copy-Item "$suite\tests\*" -Destination "$src\test\java" -Recurse -Force
+
+mvn.cmd -f "$work\pom.xml" test
+```
+
+### Integrated build and application
+
+Wait until the production booking, payment and refund classes land before running the normal Maven build. Full console execution also requires the team to connect the roles and services in `hotelhub.Main`. The current startup code loads the rooms.
+
+- **macOS.** From the repository root, keep the Java and Maven settings above. Run `"$HOTELHUB_MAVEN" -f hotelhub-app/pom.xml test`, then run `"$JAVA_HOME/bin/java" -cp hotelhub-app/target/classes hotelhub.Main`.
+- **Windows.** From the repository root, run `mvn.cmd -f .\hotelhub-app\pom.xml test`, then run `java -cp .\hotelhub-app\target\classes hotelhub.Main`.
+- **IntelliJ.** Open `hotelhub-app/pom.xml` as a Maven project. Set **Project SDK** to JDK 17. Under **Build Tools → Maven**, select Bundled Maven or your Apache Maven installation and set **Runner → JRE** to JDK 17. Configure an Application run target for `hotelhub.Main` with the repository root as the working directory so it can read `rooms.txt`. To run the isolated tests in the integrated terminal on Windows, select PowerShell and use the temporary-copy commands above.
 
 ## Team integration
 
@@ -18,7 +69,18 @@ The runner copies the application to a temporary workspace, then supplies test d
 - **Naeem.** Supply `model.BookingBuilder`, `DateRange`, `BookingExtra`, `MembershipLevel`, `Booking` and `repository.BookingRepository`. Build `PricingContext(room, dates, membership, extras)` in `BookingBuilder.pricingContext()`. Call `PricingService.calculate(builder)` when creating a booking and store the returned `Money` as the booking total. Bookings expose `getDates()`, `getTotal()`, `countsForOccupancy()` and `countsForRevenue()`. Booking logic rejects maintenance bookings and dirty check-ins.
 - **Kinda.** Supply `payment.PaymentService`, `PaymentGateway`, `RefundRecord` and `repository.RefundRepository`. The report sums `RefundRecord.amount()` over the successful positive refunds returned by `findByMonth(YearMonth)`. The manager uses `PaymentService.setGateway` with injected adapters. Keep the original provider on receipts for refunds.
 - **Composition.** Register the three priced extras in `PriceCalculatorFactory` using their decorator constructors. Construct a shared `PricingService` with `StandardPricing` as the default. Construct `ReportService` with the shared room, booking and refund repositories. Pass those services, the two pricing policies, the two payment adapters, a `TextReportExporter`, and the console streams to `ManagerMenu`. Call `run()` from the manager role of the team console.
-- **Checkpoint.** Reporting counts eligible room-nights within the month and uses all rooms for capacity. Eligible revenue follows check-in month and refunds follow transaction month. These month-attribution and occupancy-eligibility rules are provisional and await instructor confirmation. An empty hotel displays 0.00% occupancy. The displayed percentage uses two decimal places.
+
+After integration, build with Maven’s normal sources. Move the isolated scenario coverage into the normal test suite using the real booking builder, repositories, state classes and payment service. Verify P5 with a saved booking, verify L3 with real booking validation, and verify provider selection and original-provider refunds. Compare cross-month reports against real booking states and stored refunds. The current 21 isolated tests remain available while those production dependencies are missing.
+
+## Monthly reporting rules
+
+The assignment’s B1 Reports section defines occupancy as booked room-nights divided by the number of rooms times days in the month. It defines revenue as the sum of `CONFIRMED`, `CHECKED_IN` and `CHECKED_OUT` booking totals minus refunds. Both results must be displayed in the console and exported to a text file.
+
+| Rule | Current code and team contract | Instructor confirmation |
+| --- | --- | --- |
+| Occupancy numerator | Count eligible booking nights that fall within the selected month. The booking interval includes check-in and excludes checkout. The shared contract provisionally excludes `PENDING`, `CANCELLED` and `NO_SHOW` through `countsForOccupancy()`. | Confirm which booking states count and that cross-month stays are split by nights in each month. |
+| Occupancy capacity | Use every room, including those under maintenance, times the calendar days in the month. Display 0.00% for zero capacity and display percentages to two decimals. | Confirm the team’s zero-capacity and display conventions if required. |
+| Revenue | The shared contract implements the assignment’s eligible states through `countsForRevenue()`. The service attributes the full booking total to the check-in month and deducts successful refunds in the refund transaction month. | Confirm check-in-month attribution for cross-month stays and refund-month attribution when the booking and refund fall in different months. |
 
 ## شرح مبسّط للمناقشة
 
