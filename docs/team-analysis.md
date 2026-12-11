@@ -17,13 +17,73 @@ Combined draft from the three reviewed contributions (rows 1–4 Naeem, 5–7 No
 | 9 | `HotelService.java`, `HousekeepingStaff.java` | A housekeeping class must implement booking, cancellation, reporting, and promotional email methods. Some throw exceptions and others do nothing. | Interface Segregation Principle (ISP), fat interface | Callers can invoke unrelated operations on a housekeeping object and receive an exception or a silent no-op. |
 | 10 | `HotelManager.java` / `cancelBooking()` | It chooses refund percentages from the length of the stay and a `VIP:` name prefix. The method calculates and emails a refund amount but never calls a payment provider. | Hard-coded business rules, missing side effect | A booking can be deleted and advertised as refunded even though no money was returned. The calculation also ignores the date-based rules in Part B. |
 
-## Follow-up after implementation
+## Implemented fixes after Part C
 
-The following are proposed fixes, not claims about implemented code. Add actual new-system code snippets after Part C.
+### 1. Single Responsibility Principle (SRP)
 
-1. SRP — `HotelManager.bookRoom()` currently prices, persists, sends email and prints a receipt. Move these responsibilities to injected pricing, repository, event listeners and UI components.
-2. LSP — `MaintenanceRoom.getPrice()` throws instead of providing a price. Represent maintenance as room status, not a subtype that breaks the Room contract.
-3. DIP — `private EmailSender email = new EmailSender();` couples HotelManager to a concrete sender. Inject an event publisher; listeners handle notifications.
+Before: `HotelManager.bookRoom()` handled pricing, persistence, notification and receipt output in one method.
+
+After: `BookingService.create()` coordinates separate components. The following excerpt is from the integrated implementation:
+
+```java
+Booking booking = builder.build(nextId, pricing.calculate(builder));
+bookings.save(booking);
+nextId++;
+publish(booking, BookingEventType.CREATED);
+return booking;
+```
+
+`PricingService` calculates the price, `BookingRepository` stores the booking, and event listeners handle notifications. The UI handles console output. The service coordinates these responsibilities instead of implementing all of them itself.
+
+### 2. Liskov Substitution Principle (LSP)
+
+Before: `MaintenanceRoom` inherited `Room` but its `getPrice()` threw an exception. The legacy manager had to skip that subtype using `instanceof`.
+
+After: maintenance is represented by a room status. In `RoomStatus.java`:
+
+```java
+public enum RoomStatus {
+    AVAILABLE, OCCUPIED, DIRTY, MAINTENANCE
+}
+```
+
+`BookingService.checkAvailability()` rejects a room under maintenance:
+
+```java
+if (room.getStatus() == RoomStatus.MAINTENANCE) {
+    throw new RoomNotAvailableException("Room is under maintenance");
+}
+```
+
+Single, double and suite rooms keep the common `Room.charges(long nights)` contract. Maintenance does not require a subtype that breaks the pricing contract.
+
+### 3. Dependency Inversion Principle (DIP)
+
+Before: `HotelManager` created its own concrete sender:
+
+```java
+private EmailSender email = new EmailSender();
+```
+
+After: `BookingService` depends on the `BookingEventPublisher` interface, received through its constructor. The following are excerpts from the field declaration and constructor:
+
+```java
+private final BookingEventPublisher events;
+// Inside the constructor:
+this.events = Objects.requireNonNull(events, "events");
+```
+
+`Main.createContext()` connects the concrete publisher and listeners:
+
+```java
+InMemoryBookingEventPublisher events = new InMemoryBookingEventPublisher();
+events.subscribe(new HousekeepingListener(housekeeping));
+events.subscribe(new AuditLogListener(audit));
+events.subscribe(new EmailListener(output));
+events.subscribe(new SmsListener(output));
+```
+
+The booking service publishes events without depending on concrete notification classes. Listeners can be changed or replaced without editing booking operations.
 
 ## Legacy run evidence
 
