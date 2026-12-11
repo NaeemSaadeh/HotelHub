@@ -67,7 +67,7 @@ Without a date argument, the application uses the current date. New arrivals bef
 - `docs/shared-contracts.md`: original team contracts and provisional decisions.
 - `docs/kinda-local-integration.md`: local integration provenance, checks and remaining team-review items.
 
-The class diagrams remain editable review drafts. The final design PDF, pattern justifications, contribution statement, AI Usage Statement, instructor change request, Change Impact Report and release tags remain team deliverables. This work is prepared on `feature/payment` for team review; publishing that branch does not merge it into `main` or change other feature branches.
+The class diagrams remain editable review drafts. The final design PDF, pattern justifications, contribution statement, instructor change request, Change Impact Report and release tags remain team deliverables. This work is prepared on `feature/payment` for team review; publishing that branch does not merge it into `main` or change other feature branches.
 
 ## Original supplied files
 
