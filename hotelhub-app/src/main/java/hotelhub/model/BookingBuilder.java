@@ -1,7 +1,6 @@
 package hotelhub.model;
 
-import hotelhub.room.Room;
-import hotelhub.pricing.Money;
+import hotelhub.pricing.PricingContext;
 import hotelhub.state.PendingState;
 
 import java.util.LinkedHashSet;
@@ -39,6 +38,15 @@ public final class BookingBuilder {
     public BookingBuilder specialRequests(String text) {
         this.specialRequests = text;
         return this;
+    }
+
+    public PricingContext pricingContext() {
+        return new PricingContext(
+                room,
+                dates,
+                guest.getMembership(),
+                new LinkedHashSet<>(extras)
+        );
     }
 
     public Booking build(int id, Money total) {

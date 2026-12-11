@@ -1,8 +1,6 @@
 
 package hotelhub.model;
 
-import hotelhub.room.Room;
-import hotelhub.pricing.Money;
 import hotelhub.state.BookingState;
 import hotelhub.state.BookingStatus;
 

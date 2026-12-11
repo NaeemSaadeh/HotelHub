@@ -1,7 +1,7 @@
 package hotelhub.command;
 
 import hotelhub.state.BookingState;
-import hotelhub.room.RoomStatus;
+import hotelhub.model.RoomStatus;
 
 public final class BookingSnapshot {
 
