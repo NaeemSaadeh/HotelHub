@@ -3,6 +3,21 @@ package hotelhub.state;
 public final class ConfirmedState extends AbstractBookingState {
 
     @Override
+    public boolean blocksDates() {
+        return true;
+    }
+
+    @Override
+    public boolean countsForRevenue() {
+        return true;
+    }
+
+    @Override
+    public boolean countsForOccupancy() {
+        return true;
+    }
+
+    @Override
     public BookingStatus status() {
         return BookingStatus.CONFIRMED;
     }

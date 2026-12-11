@@ -81,6 +81,18 @@ public final class Booking {
         return state.status();
     }
 
+    public boolean blocksDates() {
+        return state.blocksDates();
+    }
+
+    public boolean countsForRevenue() {
+        return state.countsForRevenue();
+    }
+
+    public boolean countsForOccupancy() {
+        return state.countsForOccupancy();
+    }
+
     public BookingState getState() {
         return state;
     }

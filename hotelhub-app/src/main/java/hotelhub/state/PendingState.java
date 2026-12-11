@@ -3,6 +3,11 @@ package hotelhub.state;
 public final class PendingState extends AbstractBookingState {
 
     @Override
+    public boolean blocksDates() {
+        return true;
+    }
+
+    @Override
     public BookingStatus status() {
         return BookingStatus.PENDING;
     }

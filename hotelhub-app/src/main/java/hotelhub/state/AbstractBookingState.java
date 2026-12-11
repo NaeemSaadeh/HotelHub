@@ -5,6 +5,21 @@ import hotelhub.exception.InvalidStateTransitionException;
 public abstract class AbstractBookingState implements BookingState {
 
     @Override
+    public boolean blocksDates() {
+        return false;
+    }
+
+    @Override
+    public boolean countsForRevenue() {
+        return false;
+    }
+
+    @Override
+    public boolean countsForOccupancy() {
+        return false;
+    }
+
+    @Override
     public BookingState pay() {
         throw new InvalidStateTransitionException("Payment is not allowed");
     }

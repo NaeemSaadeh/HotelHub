@@ -2,7 +2,6 @@ package hotelhub.repository;
 
 import hotelhub.model.Booking;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -24,7 +23,7 @@ public final class InMemoryBookingRepository implements BookingRepository {
 
     @Override
     public List<Booking> findAll() {
-        return new ArrayList<>(data.values());
+        return List.copyOf(data.values());
     }
 
     @Override

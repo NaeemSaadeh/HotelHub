@@ -9,4 +9,3 @@ public enum BookingStatus {
     CANCELLED,
     NO_SHOW
 }
-

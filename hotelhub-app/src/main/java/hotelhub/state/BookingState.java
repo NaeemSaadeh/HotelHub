@@ -14,4 +14,10 @@ public interface BookingState {
     BookingState cancel();
 
     BookingState markNoShow();
+
+    boolean blocksDates();
+
+    boolean countsForRevenue();
+
+    boolean countsForOccupancy();
 }

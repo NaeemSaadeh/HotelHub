@@ -40,16 +40,8 @@ public final class BookingBuilder {
         return this;
     }
 
-    public PricingContext pricingContext() {
-        return new PricingContext(
-                room,
-                dates,
-                guest.getMembership(),
-                new LinkedHashSet<>(extras)
-        );
-    }
-
     public Booking build(int id, Money total) {
+        pricingContext();
         return new Booking(
                 id,
                 guest,
@@ -60,5 +52,12 @@ public final class BookingBuilder {
                 total,
                 new PendingState()
         );
+    }
+
+    public PricingContext pricingContext() {
+        Objects.requireNonNull(guest, "Guest is required");
+        Objects.requireNonNull(room, "Room is required");
+        Objects.requireNonNull(dates, "Dates are required");
+        return new PricingContext(room, dates, guest.getMembership(), extras);
     }
 }
