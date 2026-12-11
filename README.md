@@ -63,12 +63,14 @@ Without a date argument, the application uses the current date. New arrivals bef
 - `hotelhub-app/src/test/java`: normal Maven/JUnit tests using real booking classes.
 - `hotelhub-app/src/isolated-test`: preserved earlier Noor-only test fixtures; excluded from the normal Maven build.
 - `docs/team-analysis.md`: combined legacy diagnosis (Part A).
-- `docs/team-uml-draft.drawio`: editable team UML draft for final consistency review.
+- [`docs/team-uml-draft.drawio`](docs/team-uml-draft.drawio): integrated 17-page team UML, updated after module review (open with diagrams.net).
+- [`docs/pattern-justifications.md`](docs/pattern-justifications.md): justification and focused UML views for all eight required patterns, including Command.
+- [`docs/team-statements.md`](docs/team-statements.md): team contributions and AI usage declarations.
 - `docs/kinda-uml-draft.drawio`: payment/refund, observers/housekeeping, payment repositories and audit/exception diagrams.
 - `docs/shared-contracts.md`: original team contracts and provisional decisions.
 - `docs/kinda-local-integration.md`: local integration provenance, checks and remaining team-review items.
 
-The team integration was reviewed and merged into `main` through [pull request #9](https://github.com/NaeemSaadeh/HotelHub/pull/9). The editable UML drafts are supporting design files; the final design PDF is a separate submission deliverable. The team should confirm the applicable release-tag and change-request requirements with the instructor.
+The team integration was reviewed and merged into `main` through [pull request #9](https://github.com/NaeemSaadeh/HotelHub/pull/9). The integrated UML and documentation are linked above. According to the team's latest instructor update, no Part D change request will be issued. No artificial change request or change-impact report has been added. Follow the instructor's final submission instructions for the UML/design document format and release tags.
 
 ## Original supplied files
 
