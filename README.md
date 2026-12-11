@@ -3,7 +3,7 @@
 Advanced Software Engineering - Final Project
 An-Najah National University
 
-Java 17 console application with Receptionist, Housekeeping and Manager menus. The current local implementation uses in-memory repositories and simulated payment, email and SMS providers. Data is cleared when the application exits.
+Java 17 console application with Receptionist, Housekeeping and Manager menus. The application uses in-memory repositories and simulated payment, email and SMS providers. Data is cleared when the application exits.
 
 ## Build and test
 
@@ -12,11 +12,11 @@ From the repository root, with JDK 17 and Maven installed:
 ```sh
 java -version
 mvn -v
-mvn -f hotelhub-app/pom.xml test
+mvn -f hotelhub-app/pom.xml clean test
 java -cp hotelhub-app/target/classes hotelhub.Main
 ```
 
-Both version commands should report Java 17. The current suite contains 41 passing JUnit test methods, including an acceptance-runner test covering all 24 Appendix A scenarios.
+Use JDK 17 for the documented setup; Maven should also use that JDK. The final integrated build on `main` was tested on 11 December 2026: 43 JUnit tests passed, with zero failures, errors or skipped tests. The suite includes an acceptance-runner test covering all 24 Appendix A scenarios. The console acceptance runner also passed all 24 scenarios during integration.
 
 On Windows, the project includes PowerShell helpers:
 
@@ -32,7 +32,7 @@ The helpers use portable tools from a sibling `hotelhub-tools` directory when av
 .\hotelhub-app\run-app.ps1 -JdkHome 'C:\Tools\jdk-17'
 ```
 
-Run the tests again after source changes to compile the latest version before launching the application. In Eclipse, import `hotelhub-app/pom.xml` as an existing Maven project, select JDK 17, refresh the project, and run `hotelhub.Main` as a Java Application. Use the repository root or `hotelhub-app` as the working directory.
+Run the tests again after source changes to compile the latest version before launching the application. In IntelliJ IDEA, open `hotelhub-app/pom.xml` as a Maven project, select JDK 17, and run `clean` followed by `test` under Maven > Lifecycle. Run `hotelhub.Main` to start the application. In Eclipse, import the same POM as an existing Maven project and run `hotelhub.Main` as a Java Application. Use the repository root or `hotelhub-app` as the working directory.
 
 ## Console and acceptance scenarios
 
@@ -55,19 +55,20 @@ Equivalent Java invocation:
 java -cp hotelhub-app/target/classes hotelhub.Main rooms.txt 2026-03-10
 ```
 
-Without a date argument, the application uses the current date. New arrivals before that date are rejected; arrivals today or in the future are allowed if dates and availability are valid. This additional rule was requested locally; it is not the instructor's Part D change request. Check-in itself must occur on the arrival date. A phone number is optional.
+Without a date argument, the application uses the current date. New arrivals before that date are rejected; arrivals today or in the future are allowed if dates and availability are valid. This is an additional booking-date validation rule, not an instructor change request. Check-in itself must occur on the arrival date. A phone number is optional.
 
-## Project layout and review status
+## Project layout
 
 - `hotelhub-app/src/main/java`: production code; `Main` creates and connects infrastructure.
 - `hotelhub-app/src/test/java`: normal Maven/JUnit tests using real booking classes.
 - `hotelhub-app/src/isolated-test`: preserved earlier Noor-only test fixtures; excluded from the normal Maven build.
-- `docs/team-uml-draft.drawio`: team UML draft, including the updated Kinda pages. The remaining team pages need a final consistency review against the local integration changes.
+- `docs/team-analysis.md`: combined legacy diagnosis (Part A).
+- `docs/team-uml-draft.drawio`: editable team UML draft for final consistency review.
 - `docs/kinda-uml-draft.drawio`: payment/refund, observers/housekeeping, payment repositories and audit/exception diagrams.
 - `docs/shared-contracts.md`: original team contracts and provisional decisions.
 - `docs/kinda-local-integration.md`: local integration provenance, checks and remaining team-review items.
 
-The class diagrams remain editable review drafts. The final design PDF, pattern justifications, contribution statement, instructor change request, Change Impact Report and release tags remain team deliverables. This work is prepared on `feature/payment` for team review; publishing that branch does not merge it into `main` or change other feature branches.
+The team integration was reviewed and merged into `main` through [pull request #9](https://github.com/NaeemSaadeh/HotelHub/pull/9). The editable UML drafts are supporting design files; the final design PDF is a separate submission deliverable. The team should confirm the applicable release-tag and change-request requirements with the instructor.
 
 ## Original supplied files
 
