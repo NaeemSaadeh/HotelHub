@@ -57,7 +57,10 @@ public class BookingService {
     public Booking create(BookingBuilder builder) {
         PricingContext context = builder.pricingContext();
         checkNewBookingDate(context.dates());
-        checkAvailability(context.room(), context.dates(), -1);
+        Room room = rooms.findById(context.room().getNumber()).orElseThrow(
+                () -> new RoomNotAvailableException("Room not found: " + context.room().getNumber()));
+        checkAvailability(room, context.dates(), -1);
+        builder.room(room);
         Booking booking = builder.build(nextId, pricing.calculate(builder));
         bookings.save(booking);
         nextId++;

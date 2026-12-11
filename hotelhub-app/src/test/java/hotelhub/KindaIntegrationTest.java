@@ -237,6 +237,29 @@ class KindaIntegrationTest {
         assertTrue(nextDay.listBookings().isEmpty());
     }
 
+    @Test
+    void bookingUsesTheSharedRoomFromTheRepository() {
+        Setup setup = new Setup("2026-03-10");
+        Booking booking = setup.book(new SingleRoom(101), "2026-03-10", "2026-03-13",
+                MembershipLevel.REGULAR);
+        assertSame(setup.single, booking.getRoom());
+    }
+
+    @Test
+    void completedStayStillPreventsOverlappingBookedDates() {
+        Setup setup = new Setup("2026-03-10");
+        Booking booking = setup.book(setup.single, "2026-03-10", "2026-03-13",
+                MembershipLevel.REGULAR);
+        setup.bookings.pay(booking.getId());
+        setup.bookings.checkIn(booking.getId());
+        setup.bookings.checkOut(booking.getId());
+        setup.housekeeping.markCleaned(setup.housekeeping.listTasks().get(0).id());
+        assertThrows(RoomNotAvailableException.class,
+                () -> setup.book(setup.single, "2026-03-12", "2026-03-14", MembershipLevel.REGULAR));
+        assertEquals(BookingStatus.PENDING,
+                setup.book(setup.single, "2026-03-13", "2026-03-15", MembershipLevel.REGULAR).getStatus());
+    }
+
     private static Money money(String value) {
         return new Money(new BigDecimal(value));
     }

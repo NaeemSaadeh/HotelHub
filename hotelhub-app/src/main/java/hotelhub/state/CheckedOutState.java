@@ -3,6 +3,11 @@ package hotelhub.state;
 public final class CheckedOutState extends AbstractBookingState {
 
     @Override
+    public boolean blocksDates() {
+        return true;
+    }
+
+    @Override
     public boolean countsForRevenue() {
         return true;
     }
